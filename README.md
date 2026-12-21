@@ -7,7 +7,7 @@ Most exercises use crypto market examples (prices in USD).
 
 | Folder | Topics | Status |
 |---|---|---|
-| `01-variables-types` | variables, int, float, str, bool, type conversion | ✅ Done |
+| `01-variable-types` | variables, int, float, str, bool, type conversion | ✅ Done |
 | `02-io-operators-strings` | print, input, arithmetic operators, strings, f-strings | ✅ Done |
 | `03-conditionals` | if / elif / else, logical operators, input validation | ✅ Done |
 | `04-loops` | for, while, range, break, continue | ✅ Done |
