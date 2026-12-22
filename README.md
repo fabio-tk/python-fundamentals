@@ -11,7 +11,7 @@ Most exercises use crypto market examples (prices in USD).
 | `02-io-operators-strings` | print, input, arithmetic operators, strings, f-strings | ✅ Done |
 | `03-conditionals` | if / elif / else, logical operators, input validation | ✅ Done |
 | `04-loops` | for, while, range, break, continue | ✅ Done |
-| `05-lists` | indexing, slicing, list methods | 🔜 Planned |
+| `05-lists` | indexing, slicing, list methods | ✅ Done |
 | `06-functions` | parameters, return values, scope | 🔜 Planned |
 | `07-dicts-tuples` | dictionaries, tuples, iterating over dicts | 🔜 Planned |
 | `08-files-csv-json` | reading and writing files, csv and json modules | 🔜 Planned |
