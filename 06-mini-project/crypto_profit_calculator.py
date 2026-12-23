@@ -1,8 +1,8 @@
 # Both lists must have the same length.
 # If only one gets an append, the pairs become misaligned.
-
 prices = []
 quantities = []
+
 invested_list = []
 
 print("Enter the buy price and quantity for each purchase.\n"
@@ -46,9 +46,46 @@ else:
         print(f"Purchase {i + 1}: ${invested:,.2f} invested.")
         invested_list.append(invested)
 
-    print(f"Total in USD for {len(prices)} investments: ${sum(invested_list):,.2f}")
-    print(f"Total quantity: {sum(quantities):,.8f} coins")
+    total_quantity = sum(quantities)
+    total_invested = sum(invested_list)
 
-    average_buy_price = sum(invested_list) / sum(quantities)
+    print(f"Total in USD for {len(prices)} investments: ${total_invested:,.2f}")
+    print(f"Total quantity: {total_quantity:,.8f} coins")
+
+    average_buy_price = total_invested / total_quantity
 
     print(f"Average buy price: ${average_buy_price:,.2f}")
+
+    while True:
+        input_current_price = input("Enter the current price: $").strip()
+
+        if not input_current_price.replace(".", "", 1).isdigit():
+            print("Invalid input. Current price must be a number greater than zero.")
+            continue
+
+        current_price = float(input_current_price)
+        if current_price <= 0:
+            print("Current price must be positive.")
+            continue
+        break
+
+    current_total = total_quantity * current_price
+    pnl = current_total - total_invested
+    pnl_percentage = pnl / total_invested * 100
+
+    print("\n=== Investment results ===\n")
+
+    print(f"Total invested: ${total_invested:,.2f}")
+    print(f"Value today:    ${current_total:,.2f}")
+
+    if round(pnl, 2) == 0:
+        print("PNL:            $0.00")
+        print("\nFinal result: NEUTRAL")
+    elif pnl > 0:
+        print(f"PNL:           +${pnl:,.2f}")
+        print(f"PNL (%):       {pnl_percentage:+,.2f}%")
+        print("\nFinal result: PROFIT")
+    else:
+        print(f"PNL:           -${abs(pnl):,.2f}")
+        print(f"PNL (%):       {pnl_percentage:+,.2f}%")
+        print("\nFinal result: LOSS")
