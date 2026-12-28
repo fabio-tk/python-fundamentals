@@ -1,6 +1,6 @@
 # Python Fundamentals
 
-Exercises and small projects from my Python study plan, focused on data engineering.
+Exercises and small projects from my Python study plan, as I work toward a data engineering career.
 Most exercises use crypto market examples (prices in USD).
 
 ## Featured project: Crypto Profit Calculator
