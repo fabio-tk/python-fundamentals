@@ -77,8 +77,8 @@ else:
             continue
         break
 
-    fee_percent = float(input_fee_percent) # Shown to the user
-    fee_rate = fee_percent / 100           # Used in math
+    fee_percent = float(input_fee_percent)  # Shown to the user (%)
+    fee_rate = fee_percent / 100            # Used in math
 
     total_cost = total_invested * (1 + fee_rate)
 
@@ -87,6 +87,15 @@ else:
 
     pnl = net_revenue - total_cost
     pnl_percentage = pnl / total_cost * 100
+
+    purchase_returns = []
+    for i in range(0, len(prices)):
+        price_delta = current_price - prices[i]        # Price var. ($)
+        returns_delta = price_delta / prices[i] * 100  # Percentage var. (%)
+        purchase_returns.append(returns_delta)
+
+    best_return = max(purchase_returns)
+    position_best = purchase_returns.index(best_return)
 
     print("\n=== Investment results ===\n")
 
@@ -98,14 +107,19 @@ else:
     print(f"Net revenue:     ${net_revenue:,.2f}")
     print()
 
+    for i in range(0, len(purchase_returns)):
+        print(f"Purchase {i+1} return: {purchase_returns[i]:+,.2f}%")
+    print(f"Best return: {best_return:+,.2f}% on purchase {position_best + 1}.")
+    print()
+
     if round(pnl, 2) == 0:
         print("PNL:             $0.00")
-        print("\nFinal result:  NEUTRAL")
+        print("Final result:    NEUTRAL")
     elif pnl > 0:
         print(f"PNL:            +${pnl:,.2f}")
         print(f"PNL (%):        {pnl_percentage:+,.2f}%")
-        print("\nFinal result:  PROFIT")
+        print("Final result:    PROFIT")
     else:
         print(f"PNL:            -${abs(pnl):,.2f}")
         print(f"PNL (%):        {pnl_percentage:+,.2f}%")
-        print("\nFinal result:  LOSS")
+        print("Final result:    LOSS")
