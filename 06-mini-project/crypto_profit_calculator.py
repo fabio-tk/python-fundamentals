@@ -69,23 +69,43 @@ else:
             continue
         break
 
+    while True:
+        input_fee_percent = input("Enter the trading fee (%): ").strip()
+
+        if not input_fee_percent.replace(".", "", 1).isdigit():
+            print("Invalid input. The trading fee (%) must be a number: zero or greater.")
+            continue
+        break
+
+    fee_percent = float(input_fee_percent) # Shown to the user
+    fee_rate = fee_percent / 100           # Used in math
+
+    total_cost = total_invested * (1 + fee_rate)
+
     current_total = total_quantity * current_price
-    pnl = current_total - total_invested
-    pnl_percentage = pnl / total_invested * 100
+    net_revenue = current_total * (1 - fee_rate)
+
+    pnl = net_revenue - total_cost
+    pnl_percentage = pnl / total_cost * 100
 
     print("\n=== Investment results ===\n")
 
-    print(f"Total invested: ${total_invested:,.2f}")
-    print(f"Value today:    ${current_total:,.2f}")
+    print(f"Total invested:  ${total_invested:,.2f}")
+    print(f"Value today:     ${current_total:,.2f}")
+    print()
+    print(f"Trading fee (%): {fee_percent}%")
+    print(f"Total cost:      ${total_cost:,.2f}")
+    print(f"Net revenue:     ${net_revenue:,.2f}")
+    print()
 
     if round(pnl, 2) == 0:
-        print("PNL:            $0.00")
-        print("\nFinal result: NEUTRAL")
+        print("PNL:             $0.00")
+        print("\nFinal result:  NEUTRAL")
     elif pnl > 0:
-        print(f"PNL:           +${pnl:,.2f}")
-        print(f"PNL (%):       {pnl_percentage:+,.2f}%")
-        print("\nFinal result: PROFIT")
+        print(f"PNL:            +${pnl:,.2f}")
+        print(f"PNL (%):        {pnl_percentage:+,.2f}%")
+        print("\nFinal result:  PROFIT")
     else:
-        print(f"PNL:           -${abs(pnl):,.2f}")
-        print(f"PNL (%):       {pnl_percentage:+,.2f}%")
-        print("\nFinal result: LOSS")
+        print(f"PNL:            -${abs(pnl):,.2f}")
+        print(f"PNL (%):        {pnl_percentage:+,.2f}%")
+        print("\nFinal result:  LOSS")
