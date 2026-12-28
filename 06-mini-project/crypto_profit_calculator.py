@@ -27,7 +27,7 @@ while True:
 
     if not text_quantity.replace(".", "", 1).isdigit():
         print("Invalid input. Quantity must be a number greater than zero.\n"
-      "Enter this purchase again, or type 'done' as the price to finish.")
+        "Enter this purchase again, or type 'done' as the price to finish.")
         continue
 
     quantity = float(text_quantity)
@@ -75,11 +75,14 @@ else:
         if not input_fee_percent.replace(".", "", 1).isdigit():
             print("Invalid input. The trading fee (%) must be a number: zero or greater.")
             continue
+
+        fee_percent = float(input_fee_percent)  # Shown to the user (%)
+        if fee_percent >= 100:
+            print("Invalid input. The trading fee must be less than 100%.")
+            continue
         break
 
-    fee_percent = float(input_fee_percent)  # Shown to the user (%)
-    fee_rate = fee_percent / 100            # Used in math
-
+    fee_rate = fee_percent / 100  # Used in math (10% = 0.10)
     total_cost = total_invested * (1 + fee_rate)
 
     current_total = total_quantity * current_price
@@ -89,27 +92,32 @@ else:
     pnl_percentage = pnl / total_cost * 100
 
     purchase_returns = []
-    for i in range(0, len(prices)):
-        price_delta = current_price - prices[i]        # Price var. ($)
-        returns_delta = price_delta / prices[i] * 100  # Percentage var. (%)
-        purchase_returns.append(returns_delta)
+    for i in range(len(prices)):
+        price_delta = current_price - prices[i]
+        purchase_return = price_delta / prices[i] * 100
+        purchase_returns.append(purchase_return)
 
     best_return = max(purchase_returns)
-    position_best = purchase_returns.index(best_return)
+    best_position = purchase_returns.index(best_return)
+
+    # At break-even, net_revenue = total_cost, hence:
+    break_even_price = total_cost / ((1 - fee_rate) * total_quantity)
 
     print("\n=== Investment results ===\n")
 
-    print(f"Total invested:  ${total_invested:,.2f}")
-    print(f"Value today:     ${current_total:,.2f}")
+    print(f"Total invested:   ${total_invested:,.2f}")
+    print(f"Value today:      ${current_total:,.2f}")
     print()
-    print(f"Trading fee (%): {fee_percent}%")
-    print(f"Total cost:      ${total_cost:,.2f}")
-    print(f"Net revenue:     ${net_revenue:,.2f}")
+    print(f"Trading fee (%):  {fee_percent}%")
+    print(f"Total cost:       ${total_cost:,.2f}")
+    print(f"Net revenue:      ${net_revenue:,.2f}")
     print()
 
-    for i in range(0, len(purchase_returns)):
-        print(f"Purchase {i+1} return: {purchase_returns[i]:+,.2f}%")
-    print(f"Best return: {best_return:+,.2f}% on purchase {position_best + 1}.")
+    for i in range(len(purchase_returns)):
+        print(f"Purchase {i + 1} return: {purchase_returns[i]:+,.2f}%")
+
+    print(f"Best return: {best_return:+,.2f}% on purchase {best_position + 1}.")
+    print(f"Break-even price: ${break_even_price:,.2f}")
     print()
 
     if round(pnl, 2) == 0:
