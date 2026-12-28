@@ -54,7 +54,7 @@ Run it with `python 06-mini-project/crypto_profit_calculator.py`.
 Requires Python 3.
 
 ```bash
-git clone https://github.com/Trauski/python-fundamentals.git
+git clone https://github.com/fabio-tk/python-fundamentals.git
 cd python-fundamentals
 python 04-loops/ex05.py
 ```
