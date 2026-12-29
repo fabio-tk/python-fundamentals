@@ -26,3 +26,5 @@ print(int(-3.4)) # O int() arredonda em direção ao zero, -3.
 print(-2 ** 2) # -4 (potência é calculada antes do sinal de menos)
 print((-2) ** 2) # 4
 print(2 ** 3 ** 2) #Python: resolve da direita pra esquerda (2 ** 8 = 512)
+
+print(f"{1234.5:,.2f}")
