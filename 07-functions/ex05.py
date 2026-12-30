@@ -31,5 +31,11 @@ prices = [90000, 100000]
 quantities = [0.03, 0.01]
 fee_percent = 0.1
 
-print(f"Average price:    ${calculate_average_price(prices, quantities):,.2f}")
-print(f"Break-even price: ${calculate_break_even(prices, quantities, fee_percent):,.2f}")
+average_price = calculate_average_price(prices, quantities)
+break_even_price = calculate_break_even(prices, quantities, fee_percent)
+
+if average_price is None:
+    print("No valid purchases to calculate.")
+else:
+    print(f"Average price:    ${average_price:,.2f}")
+    print(f"Break-even price: ${break_even_price:,.2f}")
